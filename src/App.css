@@ -1,38 +1,274 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+.container {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+}
+
+.content {
+  width: 100%;
+  max-width: 980px;
+  margin: 24px auto;
+  padding: 0 16px 40px;
+  flex: 1;
+}
+
+.navbar {
+  background: #ffffffcc;
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid #e7eef8;
+}
+
+.nav-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
   align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 20px;
+  color: #1f2a44;
+}
+
+.grow { flex: 1; }
+
+.nav-btn {
+  background: transparent;
+  border: 1px solid #d0def3;
+  color: #1f2a44;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+.nav-btn:hover { background: #f2f7ff; }
+.nav-btn.active { background: #1f2a44; color: #fff; border-color: #1f2a44; }
+
+.card {
+  background: #fff;
+  border: 1px solid #e7eef8;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 8px 30px rgba(21, 60, 118, 0.08);
+}
+
+.hero {
+  text-align: center;
+  padding: 10px 8px 0;
+}
+.hero h1 {
+  font-size: 34px;
+  margin: 8px 0 6px;
+}
+.hero p {
+  margin: 8px auto 2px;
+  max-width: 740px;
+  line-height: 1.5;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+@media (min-width: 720px) {
+  .grid.cols-2 { grid-template-columns: 1fr 1fr; }
+}
+
+.btn {
+  background: #1f66ff;
+  color: #fff;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+.btn:hover { background: #0e53e6; }
+.btn.secondary {
+  background: #fff;
+  border: 1px solid #d0def3;
+  color: #1f2a44;
+}
+.btn.secondary:hover { background: #f7fbff; }
+
+.kid-input {
+  width: 100%;
+  border: 2px solid #d0def3;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 16px;
+  outline: none;
+}
+.kid-input:focus { border-color: #1f66ff; box-shadow: 0 0 0 3px #1f66ff22; }
+
+.badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.badge.pos { background: #d9fbe0; color: #0c7a2b; }
+.badge.neg { background: #fde0e0; color: #a01616; }
+.badge.neu { background: #e9f0ff; color: #1546b0; }
+
+.footer {
+  text-align: center;
+  font-size: 14px;
+  color: #4b5c7d;
+  padding: 12px;
+  border-top: 1px solid #e7eef8;
+  background: #ffffffb0;
+}
+
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.center { display: flex; justify-content: center; align-items: center; gap: 10px; }
+
+.progress-wrap {
+  background: #f0f4ff;
+  border: 1px solid #d0def3;
+  border-radius: 999px;
+  height: 14px;
+  overflow: hidden;
+}
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #00c2ff, #1f66ff);
+  transition: width 0.2s linear;
+}
+.small {
+  font-size: 13px;
+  color: #5a6e92;
+}
+
+.play-btn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  margin: 10px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.play-btn:hover {
+  background-color: #0056b3;
+}
+
+.next-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  margin-top: 10px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.next-btn:hover {
+  background-color: #1c7c31;
+}
+
+.game-container {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.clue-card {
+  background: #fff;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 12px;
+  max-width: 500px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.clue-text {
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.options {
+  margin: 20px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+}
+
+.option-btn {
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.2s, background 0.3s;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.option-btn:hover {
+  transform: scale(1.05);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.mood-happy { background: #ffca28; }
+.mood-sad { background: #42a5f5; }
+.mood-angry { background: #ef5350; }
+.mood-excited { background: #ab47bc; }
+.mood-calm { background: #66bb6a; }
+.mood-scared { background: #8d6e63; }
+
+.feedback {
+  margin-top: 20px;
 }
+
+.correct {
+  color: green;
+  font-weight: bold;
+}
+
+.wrong {
+  color: red;
+  font-weight: bold;
+}
+
+.next-btn {
+  margin-top: 10px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #1976d2;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.next-btn:hover {
+  background: #1565c0;
+}
+
+.option-btn {
+  min-width: 120px;     
+  text-align: center;   
+  flex: 1 1 auto;      
+}
+
+.mood-happy { background: #e4dc62; }   
+.mood-sad { background: #3b82f6; }       
+.mood-angry { background: #ef4444; }   
+.mood-calm { background: #10b981; }     
+.mood-fear { background: #8e24aa; }      
+.mood-surprise { background: #fc9904; }  
